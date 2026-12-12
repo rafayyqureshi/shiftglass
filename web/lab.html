@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Driftbench · ML monitoring</title>
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <i data-ico="chart-no-axes-combined"></i>Driftbench
+          <span class="badge">ML monitoring</span>
+        </div>
+        <div class="tools">
+          <button id="help" data-ico="circle-help" aria-label="How it works">
+            <span>How it works</span></button
+          ><button id="export" data-ico="download" aria-label="Export report">
+            <span>Export report</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="eyebrow">Model observability</div>
+          <h1>Dataset drift</h1>
+          <p id="context">
+            Compare numeric feature distributions across two snapshots.
+          </p>
+        </div>
+        <div class="tools">
+          <button data-ico="rotate-ccw" id="demo">Load example</button
+          ><button class="primary" id="import" data-ico="upload">
+            Compare CSVs
+          </button>
+        </div>
+      </div>
+      <section class="card control">
+        <div class="flex">
+          <span class="dot ref"></span>
+          <div>
+            <strong id="leftName">Reference</strong
+            ><small id="leftCount"></small>
+          </div>
+        </div>
+        <div class="flex">
+          <span class="dot now"></span>
+          <div>
+            <strong id="rightName">Current</strong
+            ><small id="rightCount"></small>
+          </div>
+        </div>
+        <label
+          >PSI threshold <output id="cutVal"></output
+          ><input
+            type="range"
+            id="cut"
+            min="0.05"
+            max="0.6"
+            step="0.01"
+            value=".20" /></label
+        ><label
+          >Bins<select id="bins">
+            <option>8</option>
+            <option selected>14</option>
+            <option>24</option>
+          </select></label
+        >
+      </section>
+      <div id="kpis" class="kpis"></div>
+      <div class="cols">
+        <section class="card">
+          <div class="head">
+            <h2>Features</h2>
+            <small>Sorted by PSI</small>
+          </div>
+          <div id="features"></div>
+        </section>
+        <section class="card">
+          <div class="head">
+            <div>
+              <h2 id="feature"></h2>
+              <small>Share of samples per bin</small>
+            </div>
+            <div class="flex">
+              <div class="legend"><i class="dot ref"></i>Reference</div>
+              <div class="legend"><i class="dot now"></i>Current</div>
+            </div>
+          </div>
+          <div class="pad">
+            <svg
+              id="graph"
+              viewBox="0 0 690 275"
+              aria-label="Paired histogram of feature values"
+            ></svg>
+            <div id="readout" class="muted"></div>
+          </div>
+          <div class="scroller">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Mean</th>
+                  <th>Std. deviation</th>
+                  <th>Observations</th>
+                </tr>
+              </thead>
+              <tbody id="comparison"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <details class="card pad large">
+        <summary>Interpreting drift scores</summary>
+        <p>
+          Population Stability Index (PSI) tracks changes in binned frequencies.
+          The Kolmogorov–Smirnov distance (KS) measures the largest gap between
+          empirical cumulative distributions. The domain classifier uses
+          five-fold validation to estimate how well logistic regression can
+          separate rows from each snapshot. An AUC near 0.5 suggests weak
+          separation for this model.
+        </p>
+        <p>
+          Investigate flagged changes for seasonality, logging changes and
+          sampling bias. A shift alone does not demonstrate worse predictive
+          performance. Check labels and model errors before retraining.
+        </p>
+      </details>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="msg" role="status"></div>
+    <script src="./icons.js"></script>
+    <script src="./utils.js"></script>
+    <script src="./stats.js"></script>
+    <script src="./engine.js"></script>
+    <script src="./app.js"></script>
+  <div style="text-align:center;padding:24px;font:14px sans-serif"><a href="./" style="color:inherit">← Back to Shiftglass</a></div></body>
+</html>

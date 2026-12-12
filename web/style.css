@@ -1,0 +1,143 @@
+:root {
+  --accent: #5943c6;
+  --tint: #f0ebff;
+  --ref: #9a8bff;
+  --now: #1bbfa9;
+  --bg: #f6f6fa;
+  --radius: 13px;
+}
+.heading h1 {
+  margin: 5px 0;
+}
+.eyebrow {
+  color: var(--accent);
+}
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 17px 22px;
+  margin-bottom: 19px;
+}
+.control small {
+  display: block;
+}
+.control strong {
+  font-size: 0.93rem;
+  display: block;
+  overflow-wrap: anywhere;
+  max-width: 220px;
+}
+.control label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.control input {
+  max-width: 120px;
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  flex: none;
+}
+.ref {
+  background: var(--ref);
+}
+.now {
+  background: var(--now);
+}
+.cols {
+  grid-template-columns: minmax(300px, 32%) minmax(0, 1fr);
+}
+#features {
+  padding: 8px;
+  max-height: 600px;
+  overflow: auto;
+}
+#features button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px;
+  width: 100%;
+  border: 0;
+  text-align: left;
+  gap: 7px 12px;
+  padding: 15px;
+}
+#features button.on {
+  background: var(--tint);
+}
+#features button span {
+  overflow-wrap: anywhere;
+}
+#features b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#features .warn {
+  color: #c05216;
+}
+.track {
+  height: 5px;
+  border-radius: 10px;
+  background: #dbdbe860;
+  overflow: hidden;
+  grid-column: 1/-1;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--ref);
+  border-radius: inherit;
+}
+.warn + .track i {
+  background: #f6985d;
+}
+#graph {
+  width: 100%;
+  color: var(--sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#graph g:hover {
+  opacity: 0.73;
+}
+.pad input[type="file"],
+dialog input {
+  display: block;
+  max-width: 100%;
+  margin: 8px 0 17px;
+}
+.kpi:nth-child(2) b {
+  color: #c35716;
+}
+#readout {
+  background: var(--bg);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+#feature {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 865px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  #features {
+    max-height: 230px;
+  }
+  .control {
+    gap: 15px;
+    padding: 15px;
+  }
+  .control label {
+    flex-wrap: wrap;
+  }
+}

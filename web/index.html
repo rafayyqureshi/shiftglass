@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shiftglass · Rafay Qureshi</title>
+    <meta
+      name="description"
+      content="Find a case where every group improves but the total drops. Separate the effect of performance from a change in mix."
+    />
+    <link rel="stylesheet" href="desk.css" />
+  </head>
+  <body style="--hi: #c7b7ff">
+    <header>
+      <a class="brand" href="./"><i></i>Shiftglass</a>
+      <nav>
+        <a class="repo" href="https://github.com/rafayyqureshi/shiftglass"
+          >GitHub ↗︎</a
+        ><a href="lab.html">Drift monitor ↗︎</a>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <div class="k">N° 09 &nbsp; / &nbsp; Cohort attribution</div>
+          <h1>Trace a metric reversal.</h1>
+        </div>
+        <p>
+          Find a case where every group improves but the total drops. Separate
+          the effect of performance from a change in mix.
+        </p>
+      </div>
+      <div class="desk">
+        <section class="scene">
+          <div class="meta">
+            <span id="title"></span
+            ><output aria-live="polite" id="status"></output>
+          </div>
+          <div class="display">
+            <canvas
+              id="stage"
+              width="960"
+              height="500"
+              aria-label="Cohort attribution visualization"
+            ></canvas>
+            <div id="extra"></div>
+          </div>
+          <div class="tools" id="tools"></div>
+        </section>
+        <aside class="ctrl" id="ctrl"></aside>
+      </div>
+      <details>
+        <summary>How it works &amp; limitations</summary>
+        <p>
+          Decomposition uses baseline cohort weights to isolate within-group
+          change, then applies the new weights at the later rates. The two terms
+          add to the total change. These are descriptive comparisons, not causal
+          estimates.
+        </p>
+        <br /><a
+          href="https://github.com/rafayyqureshi/shiftglass/blob/main/GUIDE.md"
+          style="color: #c7b7ff"
+          >Read the drift monitor guide ↗︎</a
+        >
+      </details>
+    </main>
+    <footer>
+      <a href="https://github.com/rafayyqureshi">Rafay Qureshi ↗︎</a
+      ><span>Local processing · No API key</span
+      ><a href="https://github.com/rafayyqureshi/shiftglass">Source code ↗︎</a>
+    </footer>
+    <script src="core.js"></script>
+    <script src="desk.js"></script>
+    <script src="tool.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "shiftglass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find a case where every group improves but the total drops. Separate the effect of performance from a change in mix.",
+  "scripts": {
+    "test": "node --test tests/drift.test.cjs tests/experiment.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
