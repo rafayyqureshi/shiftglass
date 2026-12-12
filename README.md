@@ -2,7 +2,7 @@
  
 **Trace a metric reversal.** Find a case where every group improves but the total drops. Separate the effect of performance from a change in mix.
 
-[Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
+[Live demo](https://shiftglass-rafay.netlify.app/) · [Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
 
 ![Shiftglass workspace](preview.webp)
 
